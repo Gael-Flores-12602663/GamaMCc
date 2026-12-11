@@ -25,9 +25,30 @@
 <link rel="stylesheet" href="legal.css"><link rel="stylesheet" href="visual-effects.css?v=20261104-fix1"><link rel="stylesheet" href="/security-badge.css">
 <link rel="stylesheet" href="/gama-footer.css?v=1">
 <style>
-.launch-banner { display:grid; gap:.25rem; margin:0 0 clamp(1.25rem,4vw,2.5rem); padding:clamp(.9rem,3vw,1.35rem) clamp(1rem,4vw,1.75rem); border:1px solid #733e21; border-inline-start:4px solid #ff812e; border-radius:12px; background:linear-gradient(105deg,#2b1910,#101114); color:#fff; }
-.launch-banner strong { color:#ff994f; font-size:clamp(1.25rem,4vw,2rem); line-height:1.15; }
-.launch-banner time { color:#fff; font-size:clamp(.85rem,2vw,1rem); }
+.launch-banner {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(10px,2vw,22px);
+  margin:0 0 clamp(18px,3vw,32px);
+  padding:clamp(12px,2vw,20px);
+  border:1px solid #624025;
+  border-radius:12px;
+  background:radial-gradient(ellipse at 0 50%,#63331660,transparent 65%),#101319;
+  color:#fff;
+}
+.launch-banner img { width:clamp(44px,6vw,72px); height:auto; display:block; }
+.launch-banner-label { display:block; color:#ffab65; font-size:.7rem; font-weight:800; letter-spacing:.11em; text-transform:uppercase; }
+.launch-banner-title,.launch-banner-hour { font-family:'Barlow Condensed',Impact,'Arial Narrow',sans-serif; font-weight:900; line-height:1; }
+.launch-banner-title { display:block; margin-top:4px; font-size:clamp(1.65rem,4vw,3rem); text-transform:uppercase; }
+.launch-banner time { display:grid; gap:4px; text-align:right; color:#d4d6db; font-size:.8rem; line-height:1.3; }
+.launch-banner-hour { color:#ff994f; font-size:clamp(1.65rem,4vw,3rem); }
+@media (max-width:600px) {
+  .launch-banner { grid-template-columns:auto minmax(0,1fr); row-gap:8px; }
+  .launch-banner img { grid-row:1 / span 2; }
+  .launch-banner time { grid-column:2; display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px; text-align:left; }
+  .launch-banner-hour { font-size:1.25rem; }
+}
 </style>
 </head>
 <body>
@@ -40,23 +61,31 @@
 </div></header>
 <main id="conteudo">
 <section class="hero" id="inicio"><div class="hero-glow"></div><div class="hero-grid"></div><div class="hero-particles" aria-hidden="true"></div><div class="container hero-content">
-<div class="eyebrow"><span class="dot"></span> UNIVERSO GAMAMC <span class="eyebrow-line"></span> MINECRAFT SEMI-ANÁRQUICO</div>
 <aside class="launch-banner" aria-label="Lançamento oficial do GamaMC">
-  <strong id="launch-heading">Lançamento oficial do GamaMC</strong>
-  <time datetime="2026-12-11T17:00:00-03:00">11 de dezembro de 2026 às <b>17h</b> · horário de Brasília</time>
+  <img src="/logo-gamamc.png" alt="" width="72" height="72">
+  <div>
+    <span class="launch-banner-label">Lançamento oficial</span>
+    <strong class="launch-banner-title" id="launch-heading">GamaMC</strong>
+  </div>
+  <time datetime="2026-12-11T17:00:00-03:00">
+    <b class="launch-banner-hour">17h</b>
+    <span id="launch-date">11/12/2026 · horário de Brasília</span>
+  </time>
 </aside>
 <script>
-  const launchDayInBrasilia = new Intl.DateTimeFormat('pt-BR', {
+  const launchBannerDay = new Intl.DateTimeFormat('pt-BR', {
     timeZone: 'America/Sao_Paulo',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit'
   }).format(new Date());
 
-  if (launchDayInBrasilia === '11/12/2026') {
-    document.getElementById('launch-heading').textContent = 'É hoje! Lançamento oficial do GamaMC';
+  if (launchBannerDay === '11/12/2026') {
+    document.getElementById('launch-heading').textContent = 'É hoje!';
+    document.getElementById('launch-date').textContent = 'Horário de Brasília';
   }
 </script>
+<div class="eyebrow"><span class="dot"></span> UNIVERSO GAMAMC <span class="eyebrow-line"></span> MINECRAFT SEMI-ANÁRQUICO</div>
 <div class="hero-layout"><div class="hero-copy"><div class="mini-kicker">A SUA HISTÓRIA COMEÇA AQUI</div><h1 aria-label="O mundo é nosso, a história é de todos.">O MUNDO É<br><span class="outlined">NOSSO</span><br><span class="accent">A HISTÓRIA É</span><br><span class="accent">DE TODOS.</span></h1><p>Clãs, alianças, confrontos e sobrevivência. Um universo onde cada escolha deixa sua marca — e os jogadores escrevem o futuro.</p><div class="hero-actions"><a href="https://discord.gg/cwuTtM74SW" class="btn btn-orange" target="_blank" rel="noopener">FAZER PARTE DO GAMA <span>↗︎</span></a><a href="#sobre" class="btn btn-outline">EXPLORAR O PROJETO <span>↓</span></a></div><div class="hero-foot"><span><b>01</b> LIBERDADE</span><span><b>02</b> RIVALIDADE</span><span><b>03</b> HISTÓRIA</span></div></div>
 <div class="hero-emblem" data-parallax><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="emblem-ring"><img src="/logo-gamamc.png" alt="Emblema oficial do GamaMC" width="440" height="440" fetchpriority="high"></div><div class="badge-float b1">⚔ PVP & CLÃS</div><div class="badge-float b2">◆ LIBERDADE COM RESPONSABILIDADE</div></div></div></div><div class="hero-bottom"><div class="container">O MUNDO É NOSSO, A HISTÓRIA É DE TODOS <span>↓ DESLIZE PARA DESCOBRIR</span></div></div></section><div class="ticker" aria-hidden="true"><div class="ticker-track"><span class="ticker-set">GAMAMC <i>✦</i> SEMI-ANARQUIA <i>✦</i> PVP <i>✦</i> CLÃS <i>✦</i> ALIANÇAS <i>✦</i> SOBREVIVÊNCIA <i>✦</i> <i>✦</i></span><span class="ticker-set">GAMAMC <i>✦</i> SEMI-ANARQUIA <i>✦</i> PVP <i>✦</i> CLÃS <i>✦</i> ALIANÇAS <i>✦</i> SOBREVIVÊNCIA <i>✦</i> <i>✦</i></span></div></div>
 
