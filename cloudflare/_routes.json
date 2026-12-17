@@ -19,8 +19,6 @@
     "/applications-nav.js",
     "/regras",
     "/loja",
-    "/loja/GamaCoins",
-    "/loja/gamacoins",
     "/loja/*",
     "/painel",
     "/painel/*",
@@ -30,7 +28,6 @@
     "/admin.html",
     "/admin.css",
     "/admin.js",
-    "/admin-reset.js",
     "/shop.js",
     "/style.css",
     "/premium.css",
@@ -56,7 +53,6 @@
     "/projects-client.js",
     "/support-client.js",
     "/support.css",
-    "/admin-layout.js",
     "/admin-*"
   ],
   "exclude": []
