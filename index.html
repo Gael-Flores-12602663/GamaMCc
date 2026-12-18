@@ -24,30 +24,6 @@
 <link rel="stylesheet" href="styles.css?v=visual-20261111-1"><link rel="stylesheet" href="portal.css">
 <link rel="stylesheet" href="legal.css"><link rel="stylesheet" href="visual-effects.css?v=20261104-fix1"><link rel="stylesheet" href="/security-badge.css">
 <link rel="stylesheet" href="/gama-footer.css?v=1">
-<style>
-.server-banner {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:12px clamp(12px,2vw,24px);
-  margin:0 0 clamp(18px,3vw,32px);
-  padding:clamp(12px,2vw,20px);
-  border:1px solid #754724;
-  border-inline-start:4px solid #ff812e;
-  border-radius:12px;
-  background:radial-gradient(ellipse at 0 50%,#63331660,transparent 75%),#101319;
-  color:#fff;
-}
-.server-banner img { width:clamp(40px,6vw,72px); height:auto; display:block; }
-.server-banner-address { flex:1 1 auto; min-width:0; }
-.server-banner-label { display:block; color:#ffab65; font-size:.75rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
-.server-banner-ip { display:block; margin-top:4px; color:#fff; font-size:clamp(1.45rem,5vw,3rem); font-weight:900; line-height:1.1; }
-.server-banner button[hidden],.server-copy-feedback:empty { display:none; }
-.server-copy-feedback { font-size:.8rem; }
-@media (max-width:600px) {
-  .server-banner button { width:100%; }
-}
-</style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -59,32 +35,6 @@
 </div></header>
 <main id="conteudo">
 <section class="hero" id="inicio"><div class="hero-glow"></div><div class="hero-grid"></div><div class="hero-particles" aria-hidden="true"></div><div class="container hero-content">
-<aside class="server-banner" aria-label="Acesso ao servidor GamaMC">
-  <img src="/logo-gamamc.png" alt="" width="72" height="72">
-  <div class="server-banner-address">
-    <span class="server-banner-label">Servidor aberto · IP do Minecraft</span>
-    <strong class="server-banner-ip" id="server-address">gamamc.com</strong>
-  </div>
-  <button type="button" class="btn btn-orange" id="copy-server-address" hidden>Copiar IP</button>
-  <span class="server-copy-feedback" id="server-copy-feedback" role="status"></span>
-</aside>
-<script>
-  (() => {
-    if (!navigator.clipboard?.writeText) return;
-    const button = document.getElementById('copy-server-address');
-    const address = document.getElementById('server-address');
-    const feedback = document.getElementById('server-copy-feedback');
-    button.hidden = false;
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(address.textContent);
-        feedback.textContent = 'IP copiado!';
-      } catch {
-        feedback.textContent = 'Selecione gamamc.com para copiar.';
-      }
-    });
-  })();
-</script>
 <div class="eyebrow"><span class="dot"></span> UNIVERSO GAMAMC <span class="eyebrow-line"></span> MINECRAFT SEMI-ANÁRQUICO</div>
 <div class="hero-layout"><div class="hero-copy"><div class="mini-kicker">A SUA HISTÓRIA COMEÇA AQUI</div><h1 aria-label="O mundo é nosso, a história é de todos.">O MUNDO É<br><span class="outlined">NOSSO</span><br><span class="accent">A HISTÓRIA É</span><br><span class="accent">DE TODOS.</span></h1><p>Clãs, alianças, confrontos e sobrevivência. Um universo onde cada escolha deixa sua marca — e os jogadores escrevem o futuro.</p><div class="hero-actions"><a href="https://discord.gg/cwuTtM74SW" class="btn btn-orange" target="_blank" rel="noopener">FAZER PARTE DO GAMA <span>↗︎</span></a><a href="#sobre" class="btn btn-outline">EXPLORAR O PROJETO <span>↓</span></a></div><div class="hero-foot"><span><b>01</b> LIBERDADE</span><span><b>02</b> RIVALIDADE</span><span><b>03</b> HISTÓRIA</span></div></div>
 <div class="hero-emblem" data-parallax><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="emblem-ring"><img src="/logo-gamamc.png" alt="Emblema oficial do GamaMC" width="440" height="440" fetchpriority="high"></div><div class="badge-float b1">⚔ PVP & CLÃS</div><div class="badge-float b2">◆ LIBERDADE COM RESPONSABILIDADE</div></div></div></div><div class="hero-bottom"><div class="container">O MUNDO É NOSSO, A HISTÓRIA É DE TODOS <span>↓ DESLIZE PARA DESCOBRIR</span></div></div></section><div class="ticker" aria-hidden="true"><div class="ticker-track"><span class="ticker-set">GAMAMC <i>✦</i> SEMI-ANARQUIA <i>✦</i> PVP <i>✦</i> CLÃS <i>✦</i> ALIANÇAS <i>✦</i> SOBREVIVÊNCIA <i>✦</i> <i>✦</i></span><span class="ticker-set">GAMAMC <i>✦</i> SEMI-ANARQUIA <i>✦</i> PVP <i>✦</i> CLÃS <i>✦</i> ALIANÇAS <i>✦</i> SOBREVIVÊNCIA <i>✦</i> <i>✦</i></span></div></div>
@@ -96,7 +46,7 @@
 <section class="section portal-status" id="status-servidor" aria-labelledby="status-heading"><div class="container">
  <div class="portal-kicker">STATUS E INFORMAÇÕES</div>
  <div class="portal-status-grid"><div><h2 id="status-heading">SEU PRÓXIMO<br><span class="accent">MUNDO COMEÇA AQUI.</span></h2><p>O GamaMC está aberto. Adicione <strong>gamamc.com</strong> à sua lista de servidores no Minecraft para jogar.</p><div class="portal-actions"><a class="btn btn-orange" href="https://discord.gg/cwuTtM74SW" target="_blank" rel="noopener noreferrer">ENTRAR NO DISCORD ↗︎</a><a class="btn btn-outline" href="#roadmap">VER EVOLUÇÃO ↓</a></div></div>
- <div class="portal-status-panel"><span class="portal-status-line"><span class="portal-status-dot"></span> PAINEL PÚBLICO DO SERVIDOR</span><strong class="portal-status-value" id="public-status">ABERTO</strong><div class="portal-stat-grid"><div><small>VERSÃO INFORMADA</small><strong id="public-version">26.3</strong></div><div><small>IP DE ACESSO</small><strong id="public-ip">gamamc.com</strong></div><div><small>JOGADORES ONLINE</small><strong id="public-players">Disponível após integração</strong></div><div><small>ATUALIZAÇÕES</small><strong>Discord oficial</strong></div></div><p class="portal-status-note">Dados ao vivo serão exibidos somente após a integração segura com o servidor Minecraft.</p></div></div>
+ <div class="portal-status-panel"><span class="portal-status-line"><span class="portal-status-dot"></span> PAINEL PÚBLICO DO SERVIDOR</span><strong class="portal-status-value" id="public-status">ABERTO</strong><div class="portal-stat-grid"><div><small>VERSÕES COMPATÍVEIS</small><strong id="public-version">1.9 até 26.3</strong></div><div><small>IP DE ACESSO</small><strong id="public-ip">gamamc.com</strong></div><div><small>JOGADORES ONLINE</small><strong id="public-players">Disponível após integração</strong></div><div><small>ATUALIZAÇÕES</small><strong>Discord oficial</strong></div></div><p class="portal-status-note">Dados ao vivo serão exibidos somente após a integração segura com o servidor Minecraft.</p></div></div>
 </div></section>
 <section class="section" id="como-entrar"><div class="container"><div class="section-tag">03 / COMECE SUA JORNADA</div><h2>PRONTO PARA <span class="accent">ENTRAR?</span></h2><div class="steps"><article><b>01</b><div><h3>ADICIONE O SERVIDOR</h3><p>No Minecraft, abra o menu de servidores e use <strong>gamamc.com</strong> como endereço.</p></div></article><article><b>02</b><div><h3>ENTRE NO DISCORD</h3><p>Faça parte da comunidade e acompanhe os anúncios do servidor.</p></div></article><article><b>03</b><div><h3>PREPARE SEU CLÃ</h3><p>Reúna seus aliados e esteja pronto para construir sua história.</p></div></article></div><div class="join-card"><div><small>COMUNIDADE OFICIAL</small><h3>SEU PRÓXIMO CAPÍTULO<br>COMEÇA NO DISCORD.</h3><p>Participe da comunidade e acompanhe a evolução do projeto.</p></div><a href="https://discord.gg/cwuTtM74SW" target="_blank" rel="noopener" class="btn btn-orange">ACESSAR DISCORD ↗︎</a></div></div></section>
 <section class="statement"><div class="container"><span>O FUTURO NÃO ESTÁ ESCRITO.</span><h2>VOCÊ <em>ESCREVE.</em></h2><a href="https://discord.gg/cwuTtM74SW" target="_blank" rel="noopener" class="btn btn-orange">ENTRAR PARA A COMUNIDADE ↗︎</a></div></section>
@@ -182,5 +132,5 @@
     </a>
   </div>
 </footer>
-<script src="script.js?v=20261104-fix1"></script><script src="portal.js" defer></script>
+<script src="script.js?v=20261104-fix1"></script><script src="portal.js?v=20261218-compat" defer></script>
 <script src="/privacy.js?v=20261119" defer></script><script src="visual-effects.js?v=20261104-fix1" defer></script></body></html>

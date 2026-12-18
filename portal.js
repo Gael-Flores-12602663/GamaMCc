@@ -62,7 +62,6 @@
         setText('public-status', 'PRÉ-LANÇAMENTO');
         setText('public-ip', 'A divulgar');
         setText('public-players', 'Disponível após integração');
-        if (typeof data.status.version === 'string') setText('public-version', data.status.version);
       }
       if (!newsList || !Array.isArray(data.news) || newsList.dataset.remoteLoaded === '1') return;
       const entries = data.news.slice(0, 6).filter(item => item && typeof item.title === 'string' && typeof item.summary === 'string' && item.title.length <= 120 && item.summary.length <= 500);
