@@ -66,10 +66,6 @@ export default {
       "destination": "https://gamamc-site-production.up.railway.app/applications-nav.js"
     },
     {
-      "source": "/regras",
-      "destination": "https://gamamcregras.vercel.app/"
-    },
-    {
       "source": "/loja",
       "destination": "https://gamamc-site-production.up.railway.app/"
     },

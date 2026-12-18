@@ -17,7 +17,6 @@
     "/applications-form.js",
     "/applications-admin.js",
     "/applications-nav.js",
-    "/regras",
     "/loja",
     "/loja/*",
     "/painel",
